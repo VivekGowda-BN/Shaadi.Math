@@ -10,9 +10,6 @@ A satirical, entertainment-only web app that computes fictional dowry and alimon
 
 **[https://shaadi-math-woad.vercel.app](https://shaadi-math-woad.vercel.app)**
 
-![Shaadi.Math — Live Screenshot](./screenshot.png)
-
----
 
 ## ✨ Highlights
 
