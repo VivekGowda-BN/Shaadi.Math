@@ -1,0 +1,7 @@
+.App {
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: #09090B;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+.dark .App { background: #09090B; color: #FAFAFA; }

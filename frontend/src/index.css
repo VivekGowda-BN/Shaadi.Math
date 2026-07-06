@@ -1,0 +1,146 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&f[]=satoshi@900,700,500,300,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #FFFFFF;
+    color: #09090B;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+.dark body { background: #09090B; color: #FAFAFA; }
+
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 240 6% 5%;
+        --card: 0 0% 100%;
+        --card-foreground: 240 6% 5%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 6% 5%;
+        --primary: 240 6% 5%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 240 5% 96%;
+        --secondary-foreground: 240 6% 5%;
+        --muted: 240 5% 96%;
+        --muted-foreground: 240 4% 45%;
+        --accent: 48 96% 53%;
+        --accent-foreground: 30 82% 14%;
+        --destructive: 349 89% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 240 6% 90%;
+        --input: 240 6% 90%;
+        --ring: 240 6% 5%;
+        --radius: 0rem;
+    }
+    .dark {
+        --background: 240 6% 5%;
+        --foreground: 0 0% 98%;
+        --card: 240 6% 8%;
+        --card-foreground: 0 0% 98%;
+        --popover: 240 6% 8%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 240 6% 5%;
+        --secondary: 240 4% 14%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 240 4% 14%;
+        --muted-foreground: 240 5% 65%;
+        --accent: 48 96% 53%;
+        --accent-foreground: 30 82% 14%;
+        --border: 240 4% 22%;
+        --input: 240 4% 22%;
+        --ring: 0 0% 98%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    ::selection {
+        background: #09090B;
+        color: #FACC15;
+    }
+}
+
+/* Grain / noise overlay */
+.noise-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee ticker */
+@keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.ticker-track {
+    display: inline-flex;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+}
+
+/* Brutalist shadow hover */
+.brutal-hover {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.brutal-hover:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 0 #09090B;
+}
+.dark .brutal-hover:hover {
+    box-shadow: 6px 6px 0 0 #FACC15;
+}
+
+/* Blink cursor */
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+.blink { animation: blink 1s steps(1) infinite; }
+
+/* Numeric tabular figures */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Underline animation */
+.link-under {
+    background-image: linear-gradient(#09090B, #09090B);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 300ms ease;
+}
+.link-under:hover { background-size: 100% 1px; }
+.dark .link-under { background-image: linear-gradient(#FAFAFA, #FAFAFA); }
+
+/* Result card brutalist shadow */
+.result-shadow { box-shadow: 8px 8px 0 0 #09090B; }
+.dark .result-shadow { box-shadow: 8px 8px 0 0 #FACC15; }
+
+/* Hide scrollbar on ticker */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
