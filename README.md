@@ -2,7 +2,15 @@
 
 > **For entertainment only.** Dowry is a criminal offense in India under the Dowry Prohibition Act, 1961. Alimony figures are not legal advice — consult a qualified lawyer.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-shaadi--math--woad.vercel.app-black?style=for-the-badge&logo=vercel)](https://shaadi-math-woad.vercel.app)
+
 A satirical, entertainment-only web app that computes fictional dowry and alimony numbers based on stereotypical Indian matrimonial "criteria" — age, education, profession, city tier, income, and more. Features an interactive 3D hero scene, dark mode, real-time calculations, and shareable PNG result cards.
+
+## 🌐 Live Demo
+
+**[https://shaadi-math-woad.vercel.app](https://shaadi-math-woad.vercel.app)**
+
+![Shaadi.Math — Live Screenshot](./screenshot.png)
 
 ---
 
@@ -98,6 +106,8 @@ Because the app is 100% client-side, deploying to Vercel is straightforward — 
    | **Install Command** | `npm install --legacy-peer-deps` |
 
 4. Click **Deploy** — done. Vercel will auto-deploy on every push to `main`.
+
+**🔗 Live URL: [https://shaadi-math-woad.vercel.app](https://shaadi-math-woad.vercel.app)**
 
 > **Why `--legacy-peer-deps`?** The project uses `react-scripts 5` which has peer dependency conflicts with some newer packages. This flag resolves that cleanly on Vercel's build environment.
 
