@@ -1,153 +1,152 @@
-# SHAADI.MATH — 3D Satirical Dowry & Alimony Calculator
+# Shaadi.Math
 
-> **For entertainment only.** Dowry is a criminal offense in India under the Dowry Prohibition Act, 1961. Alimony figures are not legal advice — consult a qualified lawyer.
+**Shaadi.Maths is a satirical wedding-price calculator.** Pick Dowry or Alimony, fill in a fictional profile — age, education, profession, city tier, income and a few deliberately silly extras — and get a playfully absurd estimate in Indian rupees. It pokes fun at outdated matrimonial stereotypes; it is not a real price list and not legal advice.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-shaadi--math--woad.vercel.app-black?style=for-the-badge&logo=vercel)](https://shaadi-math-woad.vercel.app)
+**Live site:** [shaadimath.vercel.app](https://shaadimath.vercel.app)
 
-A satirical, entertainment-only web app that computes fictional dowry and alimony numbers based on stereotypical Indian matrimonial "criteria" — age, education, profession, city tier, income, and more. Features an interactive 3D hero scene, dark mode, real-time calculations, and shareable PNG result cards.
+![Shaadi.Math home page: the "What's your wedding-day price tag?" headline beside floating 3D coins and rings](docs/screenshots/home.png)
 
-## 🌐 Live Demo
-
-**[https://shaadi-math-woad.vercel.app](https://shaadi-math-woad.vercel.app)**
-
-
-## ✨ Highlights
-
-- **3D hero scene** — floating gold & silver coins, rings, and a gavel (Three.js + `@react-three/fiber` + `@react-three/drei`)
-- **Two calculators** — Dowry and Alimony, India-focused (₹ INR, Indian professions & city tiers)
-- **Two input modes** — Simple (essentials) and Detailed (adds height, looks rating, hobbies, lifestyle, fault level, etc.)
-- **Real-time results** — computed entirely client-side, no network round-trip
-- **Shareable output** — download the result card as a PNG (via `html2canvas`) or copy a share link with encoded inputs
-- **Dark mode** — full palette + 3D scene switches environment from `city` to `night`
-- **Mobile-tuned 3D** — automatically lowers DPR, drops shadows/HDR, and simplifies geometry on small screens
-- **Zero API costs** — no backend calls, no third-party APIs, no databases. Pure static frontend.
+> **For entertainment only.** Dowry is a criminal offence in India under the Dowry Prohibition Act, 1961. Alimony figures are not legal advice — consult a qualified lawyer.
 
 ---
 
-## 🛠 Tech Stack
+## What you can do
 
-**Frontend**
-| Technology | Purpose |
-|---|---|
-| React 19 + React Router 7 | UI framework & routing |
-| Tailwind CSS + `tailwindcss-animate` | Styling |
-| shadcn/ui (Radix primitives) | Accessible UI components |
-| Framer Motion | Page & element transitions |
-| Three.js `0.170` + `@react-three/fiber@9` + `@react-three/drei@10` | 3D hero scene |
-| `react-parallax-tilt` | Subtle 3D card tilt effect |
-| `html2canvas` | PNG export of result cards |
-| `lucide-react` | Icons |
-| `sonner` | Toast notifications |
-| Cabinet Grotesk + Satoshi (Fontshare CDN) | Typography |
+| Part of the page | What it does |
+| --- | --- |
+| Hero | A Three.js scene of floating gold and silver coins, rings and a gavel sits behind the headline and warning label. |
+| Calculator | Switch between Dowry and Alimony, then choose Simple or Detailed inputs. Results update as you type, pick or drag. |
+| Result card | Shows the estimate in ₹ and crore/lakh shorthand, a breakdown of what contributed, a one-line joke and a PNG download. |
+| Share link | Copies a link with the current inputs attached as query parameters. |
+| Reality check | A short note on dowry law and alimony in India, with a link to the full disclaimer. |
 
-**Backend** — Unused template (FastAPI + MongoDB). The app makes zero API calls; you can safely remove any `backend/` folder if deploying as a static site.
+There are no accounts and no backend — the calculator is a pure client-side function of the inputs.
 
----
+## The two calculators
 
-## 📁 Project Structure
+| Calculator | Simple inputs | Detailed mode adds | Result |
+| --- | --- | --- | --- |
+| **Dowry** | Age, education, profession, city tier, monthly income | Family status, height, looks rating, house and car ownership, hobbies | Estimated total plus a breakdown: profession base, education, city and income (assets appear in detailed mode) |
+| **Alimony** | Your age, years of marriage, spouse income, your income, kids, city tier | Lifestyle, fault level, your education | Estimated monthly amount, one-time lump sum and a breakdown |
 
+All the math lives in [`frontend/src/lib/calculator.js`](frontend/src/lib/calculator.js) as two pure functions, `calculateDowry(inputs, mode)` and `calculateAlimony(inputs, mode)`. The multipliers are editable lookup tables (`EDUCATION_MULT`, `PROFESSION_BASE`, `CITY_MULT`, `FAMILY_STATUS`). `formatINR` and `toCroreLakh` handle Indian number formatting.
+
+## Tech stack
+
+| Layer | Technologies | What they do here |
+| --- | --- | --- |
+| Interface | React 19, React Router 7 | Render the single-page app. |
+| Build and styling | Create React App 5 with CRACO, Tailwind CSS 3, shadcn/ui (Radix UI) | Start the dev server, build for production and style the brutalist black-and-yellow interface. |
+| Motion | Framer Motion, react-parallax-tilt | Animate the headline and form fields, and add tilt and glare to the result card. |
+| 3D hero | Three.js 0.170, `@react-three/fiber` 9, `@react-three/drei` 10 | Render the floating coins, rings and gavel. |
+| Results | html2canvas, sonner, lucide-react | Export the result card as a PNG, show toasts and draw icons. |
+| Type | Cabinet Grotesk and Satoshi (Fontshare) | Display headings and body text. |
+| Hosting | Vercel | Serve the static build from `frontend/`. |
+
+## Project structure
+
+```text
+docs/
+└── screenshots/
+    └── home.png                Image used in this README
+frontend/
+├── public/
+│   └── index.html              Page shell
+├── plugins/
+│   └── health-check/           Optional dev-server health endpoints
+├── src/
+│   ├── components/
+│   │   ├── Hero3D.jsx          Floating coins, rings and gavel (r3f + drei)
+│   │   ├── Ticker.jsx          Scrolling disclaimer strip
+│   │   ├── Forms.jsx           DowryForm and AlimonyForm
+│   │   ├── ResultCard.jsx      Verdict card, PNG download and share link
+│   │   ├── ThemeToggle.jsx     Light/dark toggle
+│   │   ├── Footer.jsx          Footer and entertainment disclaimer
+│   │   └── ui/                 shadcn/ui primitives built on Radix UI
+│   ├── hooks/
+│   │   └── use-toast.js        Toast hook
+│   ├── lib/
+│   │   ├── calculator.js       Dowry and alimony math, INR formatters
+│   │   ├── theme.jsx           Theme context, saved to localStorage
+│   │   └── utils.js            cn() class name helper
+│   ├── pages/
+│   │   └── Home.jsx            Single page: hero, calculator, verdict, disclaimer
+│   ├── App.js                  Router and ThemeProvider
+│   ├── App.css
+│   ├── index.css               Tailwind layers, theme tokens, animations
+│   └── index.js                React entry point
+├── craco.config.js             CRACO build config and the `@/` alias
+├── tailwind.config.js
+├── postcss.config.js
+├── jsconfig.json
+├── components.json             shadcn/ui configuration
+├── package.json
+└── README.md                   Frontend quick start
 ```
-.
-├── README.md                       # This file
-├── .gitignore
-└── frontend/
-    ├── package.json
-    ├── tailwind.config.js
-    ├── postcss.config.js
-    ├── jsconfig.json
-    ├── craco.config.js
-    ├── components.json             # shadcn/ui config
-    ├── public/
-    │   └── index.html
-    └── src/
-        ├── index.js                # React entry point
-        ├── index.css               # Global styles + design tokens + dark palette
-        ├── App.js                  # Router + ThemeProvider
-        ├── App.css                 # App wrapper styles
-        ├── pages/
-        │   └── Home.jsx            # Full page composition
-        ├── components/
-        │   ├── Hero3D.jsx          # WebGL hero scene (r3f + drei)
-        │   ├── Ticker.jsx          # Marquee ticker with disclaimers
-        │   ├── Forms.jsx           # DowryForm + AlimonyForm
-        │   ├── ResultCard.jsx      # Result card + PNG download + share link
-        │   ├── Footer.jsx          # Footer + entertainment disclaimer
-        │   ├── ThemeToggle.jsx     # Sun/Moon dark-mode toggle button
-        │   └── ui/                 # shadcn primitives (button, input, select, slider, switch, sonner…)
-        ├── lib/
-        │   ├── calculator.js       # calculateDowry, calculateAlimony, formatINR, toCroreLakh
-        │   ├── theme.jsx           # ThemeProvider + useTheme hook (localStorage-backed)
-        │   └── utils.js            # cn() classname helper
-        └── hooks/
-            └── use-toast.js        # shadcn toast hook
+
+## Run locally
+
+With Node.js 20 or later and npm installed, run these commands from the repository root:
+
+```sh
+cd frontend
+npm install --legacy-peer-deps
+npm start
 ```
 
----
+Open <http://localhost:3000>. No environment variables are needed.
 
-## ☁️ Deploying on Vercel
+`--legacy-peer-deps` is needed because Create React App 5 and some shadcn/ui primitives (such as `react-day-picker@8`) declare older peer dependency ranges. Yarn works too: run `yarn install` and `yarn start` from `frontend/`.
 
-Because the app is 100% client-side, deploying to Vercel is straightforward — no environment variables, no server config, no API keys needed.
+> **Node 24 users:** If the first start fails with `Cannot find module 'ajv/dist/compile/codegen'`, run `npm install ajv@^8 --legacy-peer-deps` and start again.
 
-### Step-by-step
+To check the production build:
 
-1. **Push your repo to GitHub** (if not already done)
-2. Go to [vercel.com](https://vercel.com) → **Add New Project** → Import your repo
-3. In the project configuration, set:
+```sh
+cd frontend
+npm run build
+```
 
-   | Setting | Value |
-   |---|---|
-   | **Root Directory** | `frontend` |
-   | **Framework Preset** | Create React App |
-   | **Build Command** | `npm run build` |
-   | **Output Directory** | `build` |
-   | **Install Command** | `npm install --legacy-peer-deps` |
+The output is written to `frontend/build/`.
 
-4. Click **Deploy** — done. Vercel will auto-deploy on every push to `main`.
+## Deployment
 
-**🔗 Live URL: [https://shaadi-math-woad.vercel.app](https://shaadi-math-woad.vercel.app)**
+The site is hosted on Vercel at **[shaadimath.vercel.app](https://shaadimath.vercel.app)** and connected to this repository. Pushes to `main` deploy automatically.
 
-> **Why `--legacy-peer-deps`?** The project uses `react-scripts 5` which has peer dependency conflicts with some newer packages. This flag resolves that cleanly on Vercel's build environment.
+| Setting | Value |
+| --- | --- |
+| Root Directory | `frontend` |
+| Framework Preset | Create React App |
+| Install Command | `npm install --legacy-peer-deps` |
+| Build Command | `npm run build` |
+| Output Directory | `build` |
 
-### Environment Variables
+Only `frontend/` is built and served. The app is fully static and client-side: there are no environment variables, API keys or server functions to configure.
 
-None required. The app makes no API calls and has no secrets.
+## Editing the calculator
 
----
+| To change | Edit |
+| --- | --- |
+| Multipliers and formulas | [`frontend/src/lib/calculator.js`](frontend/src/lib/calculator.js) — the lookup tables and the two `calculate…` functions |
+| Input fields and labels | [`frontend/src/components/Forms.jsx`](frontend/src/components/Forms.jsx) — `DowryForm` and `AlimonyForm` |
+| Jokes and result card | [`frontend/src/components/ResultCard.jsx`](frontend/src/components/ResultCard.jsx) — `funnyLine`, download and share buttons |
+| Page copy and disclaimer | [`frontend/src/pages/Home.jsx`](frontend/src/pages/Home.jsx), [`frontend/src/components/Ticker.jsx`](frontend/src/components/Ticker.jsx), [`frontend/src/components/Footer.jsx`](frontend/src/components/Footer.jsx) |
+| 3D hero scene | [`frontend/src/components/Hero3D.jsx`](frontend/src/components/Hero3D.jsx) |
+| Colours, fonts and theme | [`frontend/src/index.css`](frontend/src/index.css) and [`frontend/tailwind.config.js`](frontend/tailwind.config.js) |
 
-## 🧮 Calculator Logic
+## Good to know
 
-All math lives in [`frontend/src/lib/calculator.js`](./frontend/src/lib/calculator.js). Two pure functions:
+- **Theme:** light is the default. The navbar toggle switches to dark and saves the choice in `localStorage` under `shaadi-theme`.
+- **Mobile 3D:** below 768px the hero lowers its pixel ratio, drops shadows and environment lighting, and renders fewer, simpler objects.
+- **Reduced motion:** when `prefers-reduced-motion` is set, the 3D canvas switches to on-demand rendering.
+- **One page:** everything lives on `/` — hero, calculator, result, how it works and disclaimer.
 
-- `calculateDowry(inputs, mode)` → `{ total, breakdown, currency }`
-- `calculateAlimony(inputs, mode)` → `{ monthly, lumpSum, breakdown, currency }`
+## A note on the joke
 
-Multipliers are defined as named lookup tables (`PROFESSION_BASE`, `EDUCATION_MULT`, `CITY_MULT`, `FAMILY_STATUS`). Tweak the numbers freely — they exist purely to fuel the satire.
+This project is a critique of outdated matrimonial customs and does not endorse dowry in any form. Every number is invented from stereotypes for laughs — nothing here reflects real market rates or legal advice.
 
-**Number formatting helpers:**
-- `formatINR(n)` — Indian numbering system with lakhs/crores comma placement
-- `toCroreLakh(n)` — human-readable `"1.88 Cr"` / `"45.2 L"` shorthand
+- **Dowry is a crime in India.** Sections 3 and 4 of the Dowry Prohibition Act, 1961 penalise giving, taking and demanding dowry.
+- **Alimony is not a formula.** Indian courts weigh income, conduct, standard of living, dependents and many other factors, so figures vary from case to case.
+- **Need help?** If you or someone you know is facing dowry-related harassment, contact the National Commission for Women helpline at **7827-170-170**.
 
----
-
-## ♿ Accessibility & Conventions
-
-- All interactive elements have unique `data-testid` attributes (e.g. `tab-dowry`, `mode-simple`, `calculate-btn`, `download-result-btn`, `theme-toggle`)
-- Icons exclusively via `lucide-react` — no emoji glyphs anywhere on the page
-- `prefers-reduced-motion` is respected: the 3D scene switches to on-demand rendering
-- Dark theme persists via `localStorage` (key: `shaadi-theme`)
-
----
-
-## ⚖️ Legal / Ethical
-
-This project is a critique of outdated matrimonial customs. It does **not** endorse dowry in any form.
-
-If you or someone you know is facing dowry-related harassment in India, contact the:
-
-> **National Commission for Women Helpline: 7827-170-170**
-
----
-
-## 📄 License
-
-MIT. Numbers are fictional. Feelings, hopefully, are not.
+*Numbers are fictional. Feelings, hopefully, are not.*
