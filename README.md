@@ -35,13 +35,13 @@ All the math lives in [`frontend/src/lib/calculator.js`](frontend/src/lib/calcul
 
 | Layer | Technologies | What they do here |
 | --- | --- | --- |
-| Interface | React 19, React Router 7 | Render the single-page app. |
-| Build and styling | Create React App 5 with CRACO, Tailwind CSS 3, shadcn/ui (Radix UI) | Start the dev server, build for production and style the brutalist black-and-yellow interface. |
-| Motion | Framer Motion, react-parallax-tilt | Animate the headline and form fields, and add tilt and glare to the result card. |
-| 3D hero | Three.js 0.170, `@react-three/fiber` 9, `@react-three/drei` 10 | Render the floating coins, rings and gavel. |
-| Results | html2canvas, sonner, lucide-react | Export the result card as a PNG, show toasts and draw icons. |
-| Type | Cabinet Grotesk and Satoshi (Fontshare) | Display headings and body text. |
-| Hosting | Vercel | Serve the static build from `frontend/`. |
+| Interface | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/react-dark.svg" width="32" alt="React" title="React 19"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/reactrouter-dark.svg" width="32" alt="React Router" title="React Router 7"> | Render the single-page app. |
+| Build and styling | <img src="https://cdn.simpleicons.org/createreactapp" width="32" alt="Create React App" title="Create React App 5"> <img src="https://api.iconify.design/material-icon-theme/craco.svg" width="32" alt="CRACO" title="CRACO"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-dark.svg" width="32" alt="Tailwind CSS" title="Tailwind CSS 3"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/shadcn-dark.svg" width="32" alt="shadcn/ui" title="shadcn/ui"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/radix-dark.svg" width="32" alt="Radix UI" title="Radix UI"> | Start the dev server, build for production and style the brutalist black-and-yellow interface. |
+| Motion | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/framer-dark.svg" width="32" alt="Framer Motion" title="Framer Motion"> | Framer Motion animates the headline and form fields, and react-parallax-tilt adds tilt and glare to the result card. |
+| 3D hero | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/threejs-dark.svg" width="32" alt="Three.js" title="Three.js 0.170"> | Three.js, `@react-three/fiber` 9 and `@react-three/drei` 10 render the floating coins, rings and gavel. |
+| Results | <img src="https://cdn.simpleicons.org/lucide" width="32" alt="Lucide" title="lucide-react"> | html2canvas exports the result card as a PNG, sonner shows toasts and lucide-react draws icons. |
+| Type | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/fonts.svg" width="32" alt="Fontshare typography" title="Cabinet Grotesk and Satoshi (Fontshare)"> | Cabinet Grotesk and Satoshi (Fontshare) display headings and body text. |
+| Hosting | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vercel-dark.svg" width="32" alt="Vercel" title="Vercel"> | Serve the static build from `frontend/`. |
 
 ## Project structure
 
